@@ -1,21 +1,20 @@
-
 export default class FormValidator {
   constructor(settings, formElement) {
     this._settings = settings;
     this._formElement = formElement;
 
     this._inputList = Array.from(
-      this._formElement.querySelectorAll(this._settings.inputSelector)
+      this._formElement.querySelectorAll(this._settings.inputSelector),
     );
 
     this._buttonElement = this._formElement.querySelector(
-      this._settings.submitButtonSelector
+      this._settings.submitButtonSelector,
     );
   }
 
   _showInputError(inputElement) {
     const errorElement = this._formElement.querySelector(
-      `#${inputElement.id}-error`
+      `#${inputElement.id}-error`,
     );
 
     inputElement.classList.add(this._settings.inputErrorClass);
@@ -25,7 +24,7 @@ export default class FormValidator {
 
   _hideInputError(inputElement) {
     const errorElement = this._formElement.querySelector(
-      `#${inputElement.id}-error`
+      `#${inputElement.id}-error`,
     );
 
     inputElement.classList.remove(this._settings.inputErrorClass);
@@ -49,14 +48,10 @@ export default class FormValidator {
 
   _toggleButtonState() {
     if (this._hasInvalidInput()) {
-      this._buttonElement.classList.add(
-        this._settings.inactiveButtonClass
-      );
+      this._buttonElement.classList.add(this._settings.inactiveButtonClass);
       this._buttonElement.disabled = true;
     } else {
-      this._buttonElement.classList.remove(
-        this._settings.inactiveButtonClass
-      );
+      this._buttonElement.classList.remove(this._settings.inactiveButtonClass);
       this._buttonElement.disabled = false;
     }
   }
@@ -80,14 +75,13 @@ export default class FormValidator {
     this._setEventListeners();
   }
 
-resetValidation() {
-  this._formElement.reset();
+  resetValidation() {
+    this._formElement.reset();
 
-  this._inputList.forEach((inputElement) => {
-    this._hideInputError(inputElement);
-  });
+    this._inputList.forEach((inputElement) => {
+      this._hideInputError(inputElement);
+    });
 
- this._toggleButtonState();
-}
-
+    this._toggleButtonState();
+  }
 }
